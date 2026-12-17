@@ -46,6 +46,7 @@ const LANG = {
         chi: "ค่ายแลกเปลี่ยนวัฒนธรรมที่โรงเรียนสาธิตฯ ชุมชนการเรียนรู้สมเด็จย่า",
         tao: "หอดูดาวแห่งชาติ",
         red: "ศึกษาดูงานด้านวิศวกรรมระบบรางและเทคโนโลยีระบบขนส่งทางราง ณ ศูนย์ซ่อมบำรุงรถไฟฟ้าสายสีแดง",
+        desp: "มุ่งพัฒนาผู้เรียนให้มีองค์ความรู้และทักษะกระบวนการทางวิทยาศาสตร์เฉพาะทางมีความคิดเชิงสร้างสรรค์และนำความรู้ทางด้านวิทยาศาสตร์สุขภาพและเทคโนโลยีมาผลิตนวัตกรรมที่ก่อให้่เกิดประโยชน์ แก่สังคมผ่านกระบวนการคิดเชิงออกแบบด้านวิทยาศาสตร์ เพื่อสร้างนวัตกรรมทางการแพทย์ นวัตกรรมด้าวิศวกรรมอวกาศ และนวัตกรรมด้านพลังงานและสิ่งแวดล้อม "
     },
     en: {
         head: "HT's Album",
@@ -94,7 +95,7 @@ const LANG = {
         chi: "Cultural Exchange Camp at Princess Mother Learning Community Demonstration School, Bodhivijjalaya College, SWU, Mae Chaem",
         tao: "National Observatory (Thailand)",
         red: "Study Visit on Railway Engineering and Rail Transportation Technology at the Red Line Electric Train Maintenance Center",
-        
+        desp : "The program aims to develop learners with specialized scientific knowledge and process skills, creative thinking, and the ability to apply knowledge of science, health, and technology to produce innovations that benefit society. Through a scientific design-thinking process, learners create medical innovations, space engineering innovations, and energy and environmental innovations."
     }
 };
 
