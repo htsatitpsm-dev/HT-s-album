@@ -1,10 +1,9 @@
 const LANG = {
     th: {
-        head: "HT's Album",
         des: "Health Tech • วิทยาศาสตร์ • การศึกษาดูงาน • การแข่งขัน • โครงการโอลิมปิกวิชาการ",
-        level6: "มัธยมศึกษาปีที่ 6",
-        level5: "มัธยมศึกษาปีที่ 5",
-        level4: "มัธยมศึกษาปีที่ 4",
+        level6: "มัธยมศึกษาปีที่ 6 (HT01)",
+        level5: "มัธยมศึกษาปีที่ 5 (HT02)",
+        level4: "มัธยมศึกษาปีที่ 4 (HT03)",
         posn: "ผลงาน สอวน",
         com: "ผลงานแข่งขัน",
         obs: "✦ศึกษาดูงาน",
@@ -50,9 +49,9 @@ const LANG = {
     en: {
         head: "HT's Album",
         des: "Health Tech • Science • Observation • Competition • POSN",
-        level6: "Grade 12",
-        level5: "Grade 11",
-        level4: "Grade 10",
+        level6: "Grade 12 (HT01)",
+        level5: "Grade 11 (HT02)",
+        level4: "Grade 10 (HT03)",
         obs: "✦Observation",
         com: "Competition",
         posn: "POSN ",
