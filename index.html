@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HT's Album</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --nav-bg: #ffffff;
+    --nav-text: #1b2340;
+    --hero-1: #0d1b4c;
+    --hero-2: #1c3796;
+    --hero-glow: rgba(120, 50, 120, 0.55);
+    --pink: #f472b6;
+    --pink-strong: #e8467f;
+    --card: #ffffff;
+    --card-text: #1b2340;
+    --card-sub: #6a7390;
+    --glass: rgba(255, 255, 255, 0.09);
+    --glass-line: rgba(255, 255, 255, 0.2);
+    --chip-blue: #dfe5fb;
+    --chip-pink: #fbe0ec;
+}
+
+body.dark {
+    --nav-bg: #0b1020;
+    --nav-text: #e8ecf8;
+    --hero-1: #060a18;
+    --hero-2: #0f1a45;
+    --hero-glow: rgba(90, 30, 100, 0.45);
+    --card: #141a33;
+    --card-text: #e8ecf8;
+    --card-sub: #97a1c4;
+    --chip-blue: #212b5c;
+    --chip-pink: #4a2038;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: #fff;
+    background: var(--hero-1);
+}
+
+html { scroll-behavior: smooth; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 max(20px, calc((100% - 1520px) / 2));
+    height: 76px;
+    background: var(--nav-bg);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+    transition: background 0.3s;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--nav-text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    flex: none;
+}
+.brand-mark::before, .brand-mark::after {
+    content: "";
+    position: absolute;
+    border-radius: 4px;
+}
+.brand-mark::before { left: 11px; top: 0; width: 8px; height: 30px; background: #2c4cc0; }
+.brand-mark::after  { left: 0; top: 11px; width: 30px; height: 8px; background: var(--pink); }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-links a {
+    color: var(--nav-text);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+}
+.nav-links a:hover { color: var(--pink-strong); border-color: var(--pink-strong); }
+
+.nav-tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+}
+
+.tool-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(120, 130, 170, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--nav-text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+.tool-btn:hover { background: var(--pink-strong); border-color: var(--pink-strong); color: #fff; }
+
+/* ---------- Page / hero ---------- */
+.page {
+    min-height: calc(100vh - 76px);
+    background:
+        radial-gradient(ellipse 60% 50% at 100% 0%, var(--hero-glow), transparent 70%),
+        linear-gradient(170deg, var(--hero-1) 0%, var(--hero-2) 100%);
+    padding: 80px 20px 90px;
+}
+
+.wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border: 1px solid var(--glass-line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+.badge::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--pink);
+}
+
+.hero h1 {
+    margin: 26px 0 18px;
+    font-size: clamp(44px, 7vw, 76px);
+    line-height: 1.1;
+    font-weight: 700;
+    color: var(--pink);
+}
+
+.hero .sub {
+    margin: 0 0 34px;
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.btn {
+    display: inline-block;
+    padding: 15px 26px;
+    border-radius: 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, filter 0.2s;
+}
+.btn:hover { transform: translateY(-3px); filter: brightness(1.05); }
+.btn-white { background: #fff; color: #1b2340; }
+.btn-pink  { background: var(--pink-strong); color: #fff; }
+
+/* Glass card */
+.glass {
+    padding: 30px;
+    border: 1px solid var(--glass-line);
+    border-radius: 30px;
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+.glass .eyebrow {
+    margin: 0 0 20px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.imgIG {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.imgIG img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--glass-line);
+    background: #fff;
+    transition: transform 0.25s;
+}
+.imgIG img:hover { transform: scale(1.04); }
+
+/* ---------- Cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 80px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 26px;
+    border-radius: 22px;
+    background: var(--card);
+    color: var(--card-text);
+    text-decoration: none;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+    transition: transform 0.25s;
+    scroll-margin-top: 100px;
+}
+.card:hover { transform: translateY(-6px); }
+
+.card .icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: var(--chip-blue);
+    color: #2c4cc0;
+    font-size: 20px;
+}
+.card:nth-child(even) .icon { background: var(--chip-pink); color: var(--pink-strong); }
+body.dark .card .icon { color: #9fb2ff; }
+body.dark .card:nth-child(even) .icon { color: var(--pink); }
+
+.card .head {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.card .links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+}
+.card .links a {
+    padding: 9px 12px;
+    border-radius: 10px;
+    color: var(--card-sub);
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s;
+}
+.card .links a:hover { background: var(--chip-blue); color: var(--card-text); }
+
+.card .go {
+    margin-top: auto;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--pink-strong);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+    .page { padding: 50px 16px 60px; }
+    .cards { grid-template-columns: 1fr; margin-top: 50px; }
+    .btn { width: 100%; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <a href="#top" class="brand"><span class="brand-mark"></span>HT's Album</a>
+
+    <nav class="nav-links">
+        <a href="#g6" data-lang="level6">มัธยมศึกษาปีที่ 6 </a>
+        <a href="#g5" data-lang="level5">มัธยมศึกษาปีที่ 5 </a>
+        <a href="#g4" data-lang="level4">มัธยมศึกษาปีที่ 4 </a>
+        <a href="#major" data-lang="major">การจัดการเรียนการสอน วิชาเอก </a>
+    </nav>
+
+    <div class="nav-tools">
+        <button class="tool-btn" id="darkBtn" onclick="toggleDark()" aria-label="Toggle dark mode">☾</button>
+        <button class="tool-btn" onclick="setLang('en')">EN</button>
+        <button class="tool-btn" onclick="setLang('th')">TH</button>
+    </div>
+</header>
+
+<main class="page" id="top">
+    <div class="wrap">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div>
+                <span class="badge" data-lang="des">Health Tech • วิทยาศาสตร์ • การศึกษาดูงาน • การแข่งขัน • โครงการโอลิมปิกวิชาการ</span>
+                <h1 data-lang="head">HT's อัลบั้ม</h1>
+                <div class="actions">
+                    <a href="competition.html" class="btn btn-white" data-lang="com">ผลงานแข่งขัน</a>
+                    <a href="posn.html" class="btn btn-pink" data-lang="posn">ผลงาน สอวน</a>
+                </div>
+            </div>
+
+            <!-- contact -->
+            <aside class="glass">
+                <p class="eyebrow">Contact</p>
+                <div class="imgIG">
+                    <a href="https://www.instagram.com/sci.spsm" target="_blank">
+                        <img src="sci.png" alt="sci.spsm">
+                    </a>
+                    <a href="https://www.instagram.com/ht01.spsm" target="_blank">
+                        <img src="ht01.spsm_qr.jpg" alt="ht01.spsm">
+                    </a>
+                    <a href="https://www.instagram.com/healthtech02diwa" target="_blank">
+                        <img src="healthtech02diwa_qr.jpg" alt="healthtech02diwa">
+                    </a>
+                    <a href="https://line.me/ti/g2/I-TFNRLY4eQPPUi7t2JCkJX6JkgPDm7IipBZlA" target="_blank">
+                        <img src="QrCode.jpg" alt="OpenChat">
+                    </a>
+                </div>
+            </aside>
+        </section>
+
+        <!-- Cards -->
+        <section class="cards">
+
+            <div class="card" id="g6">
+                <span class="icon">★</span>
+                <span data-lang="level6" class="head">มัธยมศึกษาปีที่ 6 </span>
+                <div class="links">
+                    <a href="01_observation.html" target="_blank" data-lang="obs">✦ Observation</a>
+                </div>
+            </div>
+
+            <div class="card" id="g5">
+                <span class="icon">★</span>
+                <span data-lang="level5" class="head">มัธยมศึกษาปีที่ 5 </span>
+                <div class="links">
+                    <a href="02_observation.html" target="_blank" data-lang="obs">✦ Observation</a>
+                </div>
+            </div>
+
+            <div class="card" id="g4">
+                <span class="icon">★</span>
+                <span data-lang="level4" class="head">มัธยมศึกษาปีที่ 4 </span>
+                <div class="links">
+                    <a href="03_observation.html" target="_blank" data-lang="obs">✦ Observation</a>
+                </div>
+            </div>
+
+            <!-- Major Subject Instruction -->
+            <div class="card" id="major">
+                <span class="icon">★</span>
+                <span data-lang="major" class="head">การจัดการเรียนการสอน วิชาเอก </span>
+                <div class="links">
+                    <a href="https://heyzine.com/flip-book/c1f1f7cc6b.html" target="_blank" data-lang="dtmed"> ✦ แนวคิดนวัตกรรมทางการแพทย์</a>
+                    <a href="https://heyzine.com/flip-book/9fdf113b43.html" target="_blank" data-lang="obsci"> ✦ สัมนาทางวิทยาศาสตร์</a>
+                    <a href="https://heyzine.com/flip-book/2b7444f49f.html" target="_blank" data-lang="bsinno"> ✦ พื้นฐานนวัตกรรม</a>
+                </div>
+            </div>
+
+            <a href="competition.html" class="card">
+                <span class="icon">★</span>
+                <span data-lang="com" class="head">ผลงานแข่งขัน</span>
+                <span class="go">→</span>
+            </a>
+
+            <a href="posn.html" class="card">
+                <span class="icon">★</span>
+                <span data-lang="posn" class="head">ผลงาน สอวน</span>
+                <span class="go">→</span>
+            </a>
+
+        </section>
+    </div>
+</main>
+
+<script>
+function toggleDark() {
+    const dark = document.body.classList.toggle("dark");
+    document.getElementById("darkBtn").textContent = dark ? "☀︎" : "☾";
+    try { localStorage.setItem("ht-dark", dark ? "1" : "0"); } catch (e) {}
+}
+
+// remember dark mode
+try {
+    if (localStorage.getItem("ht-dark") === "1") {
+        document.body.classList.add("dark");
+        document.getElementById("darkBtn").textContent = "☀︎";
+    }
+} catch (e) {}
+</script>
+<script src="lang.js"></script>
+</body>
+</html>
