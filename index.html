@@ -527,35 +527,5 @@ try {
     }
 } catch (e) {}
 </script>
-<script src="lang.js"></script>
-<script>
-(function () {
-  const DICT = {
-    th: {
-      com: 'ผลงานแข่งขันระดับชาติ',
-      dom: 'ผลงานแข่งขันระดับประเทศ',
-      posn: 'ผลงาน สอวน'
-    },
-    en: {
-      com: 'International Competitions',
-      dom: 'National Competitions',
-      posn: 'POSN Projects'
-    }
-  };
-  function applyLang(lang) {
-    const mode = lang === 'en' ? 'en' : 'th';
-    document.querySelectorAll('[data-lang]').forEach(el => {
-      const key = el.getAttribute('data-lang');
-      if (DICT[mode] && DICT[mode][key]) el.textContent = DICT[mode][key];
-    });
-  }
-  const prev = window.setLang;
-  window.setLang = function (lang) {
-    if (typeof prev === 'function') prev(lang);
-    applyLang(lang);
-  };
-  document.addEventListener('DOMContentLoaded', () => applyLang('th'));
-})();
-</script>
 </body>
 </html>
